@@ -1,9 +1,9 @@
 {
-  "name": "citty",
+  "name": "citty-universal",
   "version": "0.2.2",
-  "description": "Elegant CLI Builder",
+  "description": "Elegant CLI Builder — citty with a runtime-independent parseArgs, so it works in any JavaScript runtime (not just Node.js).",
   "license": "MIT",
-  "repository": "unjs/citty",
+  "repository": "leonsilicon/citty-universal",
   "files": [
     "dist"
   ],
@@ -11,32 +11,39 @@
   "sideEffects": false,
   "types": "./dist/index.d.mts",
   "exports": {
-    ".": "./dist/index.mjs"
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "obuild",
-    "dev": "vitest dev",
-    "lint": "oxlint . && oxfmt --check",
-    "fmt": "oxlint . --fix && oxfmt",
-    "prepack": "pnpm run build",
-    "play": "node ./playground/cli.ts",
-    "release": "pnpm test && pnpm build && changelogen --release --push && npm publish",
-    "test": "pnpm lint && pnpm test:types && vitest run --coverage",
-    "test:types": "tsgo --noEmit"
+    "build": "vp pack",
+    "dev": "vp test --watch",
+    "lint": "vp check",
+    "fmt": "vp check --fix",
+    "prepack": "vp pack",
+    "play": "bun ./playground/cli.ts",
+    "release": "bun run test && bun run build && changelogen --release --push && npm publish",
+    "test": "vp check && vp test run --coverage"
   },
   "devDependencies": {
+    "@pkgjs/parseargs": "^0.11.0",
     "@types/node": "^25.5.0",
+    "@types/pkgjs__parseargs": "^0.10.3",
     "@typescript/native-preview": "^7.0.0-dev.20260401.1",
-    "@vitest/coverage-v8": "^4.1.2",
+    "@vitest/coverage-v8": "^4.1.8",
     "automd": "^0.4.3",
     "changelogen": "^0.6.2",
     "eslint-config-unjs": "^0.6.2",
-    "obuild": "^0.4.32",
-    "oxfmt": "^0.43.0",
-    "oxlint": "^1.58.0",
     "scule": "^1.3.0",
     "typescript": "^6.0.2",
-    "vitest": "^4.1.2"
+    "vite-plus": "^0.1.24"
   },
-  "packageManager": "pnpm@10.33.0"
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@latest",
+    "vitest": "npm:@voidzero-dev/vite-plus-test@latest"
+  },
+  "packageManager": "bun@1.3.14",
+  "inlinedDependencies": {
+    "@pkgjs/parseargs": "0.11.0",
+    "scule": "1.3.0"
+  }
 }

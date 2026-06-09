@@ -1,16 +1,19 @@
-# 🌆 citty
+# 🌆 citty-universal
 
 <!-- automd:badges color=yellow bundlephobia -->
 
-[![npm version](https://img.shields.io/npm/v/citty?color=yellow)](https://npmjs.com/package/citty)
-[![npm downloads](https://img.shields.io/npm/dm/citty?color=yellow)](https://npmjs.com/package/citty)
-[![bundle size](https://img.shields.io/bundlephobia/minzip/citty?color=yellow)](https://bundlephobia.com/package/citty)
+[![npm version](https://img.shields.io/npm/v/citty-universal?color=yellow)](https://npmjs.com/package/citty-universal)
+[![npm downloads](https://img.shields.io/npm/dm/citty-universal?color=yellow)](https://npmjs.com/package/citty-universal)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/citty-universal?color=yellow)](https://bundlephobia.com/package/citty-universal)
 
 <!-- /automd -->
 
-Elegant CLI Builder
+Elegant CLI Builder.
 
-- Zero dependency, fast and lightweight (based on native [`util.parseArgs`](https://nodejs.org/api/util.html#utilparseargsconfig))
+`citty-universal` is a fork of [`citty`](https://github.com/unjs/citty) with a runtime-independent implementation of `parseArgs`. Upstream `citty` relies on `node:util.parseArgs`, which limits it to Node.js. This fork bundles the [`@pkgjs/parseargs`](https://www.npmjs.com/package/@pkgjs/parseargs) polyfill from source instead, so it works in any JavaScript runtime — Bun, Deno, Cloudflare Workers, browsers, edge runtimes, etc.
+
+- Runs in any JavaScript runtime — no dependency on `node:util`
+- Zero runtime dependencies, fast and lightweight
 - Smart value parsing with typecast and boolean shortcuts
 - Nested sub-commands with lazy and async loading
 - Pluggable and composable API with auto generated usage
@@ -18,11 +21,11 @@ Elegant CLI Builder
 ## Usage
 
 ```sh
-npx nypm add -D citty
+npx nypm add -D citty-universal
 ```
 
 ```js
-import { defineCommand, runMain } from "citty";
+import { defineCommand, runMain } from "citty-universal";
 
 const main = defineCommand({
   meta: {
@@ -65,7 +68,7 @@ node index.mjs john
 Sub commands can be nested recursively. Use lazy imports for large CLIs to avoid loading all commands at once.
 
 ```js
-import { defineCommand, runMain } from "citty";
+import { defineCommand, runMain } from "citty-universal";
 
 const sub = defineCommand({
   meta: { name: "sub", description: "Sub command" },
@@ -126,7 +129,7 @@ const main = defineCommand({
 Plugins extend commands with reusable `setup` and `cleanup` hooks:
 
 ```js
-import { defineCommand, defineCittyPlugin, runMain } from "citty";
+import { defineCommand, defineCittyPlugin, runMain } from "citty-universal";
 
 const logger = defineCittyPlugin({
   name: "logger",
@@ -223,8 +226,9 @@ Kebab-case args can be accessed as camelCase: `args["output-dir"]` and `args.out
 - Clone this repository
 - Install latest LTS version of [Node.js](https://nodejs.org/en/)
 - Enable [Corepack](https://github.com/nodejs/corepack) using `corepack enable`
-- Install dependencies using `pnpm install`
-- Run interactive tests using `pnpm dev`
+- Install [Bun](https://bun.sh/)
+- Install dependencies using `bun install`
+- Run interactive tests using `bun run dev`
 
 ## License
 

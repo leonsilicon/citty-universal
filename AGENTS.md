@@ -1,4 +1,4 @@
-Citty: Elegant, zero-dependency CLI builder for Node.js.
+citty-universal: Elegant, zero-runtime-dependency CLI builder that runs in any JavaScript runtime.
 
 **Important:** Keep `AGENTS.md` updated with project information.
 
@@ -12,12 +12,12 @@ src/
 ├── main.ts           # runMain(), createMain() — CLI entry point with --help/--version
 ├── args.ts           # parseArgs() — argument parsing and validation
 ├── usage.ts          # renderUsage(), showUsage() — help text generation
-├── _parser.ts        # Low-level parser wrapping node:util.parseArgs (internal)
+├── _parser.ts        # Low-level parser wrapping @pkgjs/parseargs (internal)
 ├── _utils.ts         # toArray, formatLineColumns, resolveValue, CLIError (internal)
 └── _color.ts         # ANSI color helpers with NO_COLOR support (internal)
 
 test/                 # Vitest tests (args, parser, main, usage, utils)
-playground/           # Example CLI apps (run with `pnpm play`)
+playground/           # Example CLI apps (run with `bun run play`)
 ```
 
 Internal files use `_` prefix and are not exported from `index.ts`.
@@ -62,26 +62,25 @@ Custom `CLIError` class with error codes: `EARG`, `E_UNKNOWN_COMMAND`, `E_NO_COM
 
 ## Dependencies
 
-**Zero runtime dependencies.** Only `scule` is used from source code (bundled at build time).
+**Zero runtime dependencies.** `scule` and `@pkgjs/parseargs` are used from source code (bundled at build time). `@pkgjs/parseargs` replaces `node:util.parseArgs` so the package works in non-Node runtimes.
 
 ## Scripts
 
-| Command           | Description                             |
-| ----------------- | --------------------------------------- |
-| `pnpm dev`        | Vitest watch mode                       |
-| `pnpm test`       | Lint + typecheck + vitest with coverage |
-| `pnpm test:types` | Type checking via `tsgo --noEmit`       |
-| `pnpm lint`       | `oxlint . && oxfmt --check`             |
-| `pnpm fmt`        | `oxlint . --fix && oxfmt`               |
-| `pnpm build`      | Build with obuild → `dist/`             |
-| `pnpm play`       | Run playground CLI                      |
+| Command         | Description                             |
+| --------------- | --------------------------------------- |
+| `bun run dev`   | Vitest watch mode via `vp test --watch` |
+| `bun run test`  | `vp check` + `vp test run --coverage`   |
+| `bun run lint`  | `vp check` (lint, format, typecheck)    |
+| `bun run fmt`   | `vp check --fix`                        |
+| `bun run build` | `vp pack` → `dist/`                     |
+| `bun run play`  | Run playground CLI                      |
 
 ## Tooling
 
-- **Build:** obuild (single entry `src/index.ts` → `dist/index.mjs`)
-- **Test:** Vitest with `@vitest/coverage-v8`, typecheck enabled
-- **Lint:** oxlint (plugins: unicorn, typescript, oxc)
-- **Format:** oxfmt
+- **Package manager:** Bun (`bun install`, `bun run <script>` — use `bun run test`, not `bun test`)
+- **Build:** Vite+ `vp pack` (single entry `src/index.ts` → `dist/index.mjs`)
+- **Test:** Vitest via Vite+ with `@vitest/coverage-v8`, typecheck enabled
+- **Lint/Format/Typecheck:** `vp check` (oxlint + oxfmt + tsgo)
 - **TypeScript:** strict mode, `nodenext` module, `verbatimModuleSyntax`
 
 ## Conventions

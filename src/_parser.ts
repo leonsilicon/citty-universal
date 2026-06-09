@@ -1,4 +1,4 @@
-import { parseArgs } from "node:util";
+import { parseArgs } from "@pkgjs/parseargs";
 
 export interface ParseOptions {
   boolean?: string[];
@@ -45,7 +45,7 @@ export function parseRawArgs<T = Record<string, any>>(
     }
   }
 
-  // Build options for node:util parseArgs
+  // Build options for parseArgs
   const options: Record<
     string,
     {
